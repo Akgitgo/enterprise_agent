@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Oragen Agent",
+  "version": "1.0.0",
+  "description": "AI agent for SAP, Salesforce, HubSpot, Jira and more.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["http://localhost:8000/*", "<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "css": ["widget.css"],
+    "run_at": "document_idle"
+  }],
+  "action": { "default_popup": "popup.html" }
+}
